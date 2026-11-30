@@ -1,5 +1,5 @@
 {
-  "revision": "Page-break and vertical spacing polish after fact-check",
+  "revision": "Report fact-check and submission instructions",
   "chapter_revised": 7,
   "swap_draw_aug_gains_verified": 9,
   "net_correct_by_topic_verified": 12,
@@ -31,9 +31,9 @@
   "overfull_boxes": 0,
   "undefined_references": 0,
   "missing_characters": 0,
-  "visual_review": "Rendered the complete Tectonic and BibTeX build. Inspected page breaks, tables, figure labels, and the front matter.",
-  "report_pdf_sha256": "b25f2e52c5795b872fb29de96593e0b9360be39e070426195eacbd7db2070726",
+  "visual_review": "Rendered and inspected all 26 pages of the rebuilt PDF.",
+  "report_pdf_sha256": "831d5af9212fb8f89f9e45aca208af57023f9653eab7ca961fd795a7362e9956",
   "held_out_augmentation_contrasts_verified": 2,
   "pdf_pages_total": 26,
-  "text_audit": "Verified 64 cross-reference uses, all 17 bibliography entries, and 155 named link destinations in the compiled PDF."
+  "text_audit": "Verified 57 cross-reference uses, all 17 bibliography entries, and 129 named destinations in the compiled PDF."
 }

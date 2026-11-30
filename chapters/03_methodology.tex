@@ -10,7 +10,7 @@ We use the AG News CSV mirror \citep{agmirror} of the corpus from \citet{zhang20
 \label{fig:data-partitions}
 \end{figure}
 
-Every classifier reads the same normalized input: title and description joined together, converted to lowercase, filtered to alphabetic words matching \artifact{[a-z]+}, capped at 128 words, and rejoined with single spaces. Stripping non-letter symbols preserves natural word sequences for convolutional filters while removing surface cues quantified in Figure~\ref{fig:normalization-cues}: raw \emph{Business} items contain currency signs in 17.0\% of training stories versus 6.0\% or less elsewhere, digits span 47.4\% in \emph{World} up to 70.0\% in \emph{Sports}, and lowercasing removes uppercase acronyms such as \texttt{US}.
+Every classifier reads the same normalized input: title and description joined together, converted to lowercase, filtered to alphabetic words matching \artifact{[a-z]+}, capped at 128 words, and rejoined with single spaces. Stripping non-letter symbols preserves natural word sequences for convolutional filters while removing surface cues quantified in Figure~\ref{fig:normalization-cues}: raw \emph{Business} items contain currency signs in 17.0\% of training stories versus 6.0\% or less elsewhere, digits span 47.4\% in \emph{World} up to 70.0\% in \emph{Sports}, and lowercasing turns acronyms such as \texttt{US} into \texttt{us}.
 
 \begin{figure}[H]
 \centering
@@ -130,11 +130,11 @@ In the neural models, \textit{Subword CNN} combines each word vector $e_{\mathrm
 \begin{equation}
 e(w) = e_{\mathrm{word}}(w) + \frac{1}{|G(w)|}\sum_{g \in G(w)} e_{\mathrm{char}}(h(g)).
 \end{equation}
-Both CNNs minimize mean cross-entropy over batches of $B = 128$ shuffled articles using deterministic PyTorch kernels (\texttt{use\_deterministic\_algorithms}), AdamW \citep{adamw} (step size $10^{-3}$, weight decay $10^{-4}$), and gradient norm clipping at 5.0:
+Both CNNs minimize mean cross-entropy over shuffled batches of up to 128 articles using deterministic PyTorch kernels (\texttt{use\_deterministic\_algorithms}), AdamW \citep{adamw} (initial step size $10^{-3}$, weight decay $10^{-4}$), and gradient norm clipping at 5.0. For a batch of $B$ articles, the loss is
 \begin{equation}
 L = -\frac{1}{B}\sum_{i=1}^{B} \log \frac{\exp(z_{i, y_i})}{\sum_{j=1}^{4}\exp(z_{i,j})}.
 \end{equation}
-Both CNNs save a new best checkpoint only when the validation objective improves by more than $10^{-6}$. \textit{Word CNN} runs up to 8 epochs (patience 2, fixed rate), while \textit{Subword CNN} runs up to 16 epochs (patience 4) with \texttt{ReduceLROnPlateau} (\texttt{patience=1}, \texttt{factor=0.5}), halving the learning rate after two consecutive non-improving epochs.
+Both CNNs retain new best weights in memory when the validation objective improves by more than $10^{-6}$ and save those weights at the end. \textit{Word CNN} runs up to 8 epochs (patience 2, fixed rate), while \textit{Subword CNN} runs up to 16 epochs (patience 4) with \texttt{ReduceLROnPlateau} (\texttt{patience=1}, \texttt{factor=0.5}), halving the learning rate after two consecutive non-improving epochs.
 
 Performance is evaluated by overall accuracy alongside four-class Macro-F1 from topic precision $P_k$ and recall $R_k$:
 \begin{equation}

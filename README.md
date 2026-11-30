@@ -16,26 +16,15 @@ This report investigates four-class topic classification on AG News under reprod
 - `template/`: Attributed University of Agder template source and cover assets (see `TEMPLATE_PROVENANCE.md`).
 
 ## Verification, Figures, and Follow-up Checks
-In the full experimental code repository, checkpoints and analysis artifacts are verified and regenerated from saved measurements without retraining using:
+The LaTeX build uses the saved figures and tables. Submit the experimental code archive, `IKT466_Project_Submission.zip`, alongside the report.
 
-```powershell
-.\.venv-ml\Scripts\python.exe main.py --evaluate results/optimization_20261102
-.\.venv-ml\Scripts\python.exe analyze_optimization.py results/optimization_20261102
-.\.venv-ml\Scripts\python.exe plot_optimization_learning.py results/optimization_20261102
-```
+Extract the code archive and install its pinned dependencies as described in its README. Run these commands from the extracted folder using that Python environment.
 
-Overleaf uses the precomputed figures and tables included in this repository. Note that the full code archive, dependency lockfile, split definitions, saved predictions, and neural checkpoints must be submitted alongside the report per the course requirements.
+| Command | Check |
+|---|---|
+| `python main.py verify --replay` | Verify the saved metrics and replay a sample from the three main models. |
+| `python main.py verify --full --seeds 42 43 44 --training both` | Replay all main-model test predictions, the two extra 20% draws, and the seed-42 confirmation predictions. |
+| `python main.py verify --full --models scheduled-word-cnn --training both` | Replay both seed-42 schedule-control fits. |
+| `python source/analyze_review_evidence.py --output runs/report_analysis.json` | Recompute the augmentation intervals and error diagnostics. |
 
-In `data/source_manifest.json` and the post-freeze replay scripts under `data/`, directory aliases correspond to the full experimental archive runs as follows:
-- `results/01_baselines` → `results/full_20261029_121900_515283`
-- `results/03_cnn_development` → `results/cnn_improvements_20261031`
-- `results/04_final_comparison` → `results/optimization_20261102`
-
-To reproduce the post-freeze follow-up evaluations (scoring the saved seed-42 Scheduled Word CNN checkpoints across all test targets and evaluating the three-seed core models on the two extra 20% swap draws) from the full project root, run:
-
-```powershell
-.\.venv-ml\Scripts\python.exe report/data/evaluate_review_followup.py --output results/review_replay_01
-.\.venv-ml\Scripts\python.exe report/data/analyze_review_evidence.py --output results/review_replay_01/saved_analysis.json
-```
-
-The resulting summaries are bundled in `data/review_inference_summary.json` and `data/review_saved_analysis.json`.
+The original tests are in `source/tests/` in the code archive. The report's follow-up summaries are in `data/review_inference_summary.json` and `data/review_saved_analysis.json` in this repository.
